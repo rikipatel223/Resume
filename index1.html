@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume - BCA Student</title>
+    <!-- Icons ke liye FontAwesome use kar rahe hain -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables (Colors ko yahan se change karein) --- */
+        :root {
+            --primary-color: #2c3e50;    /* Dark Blue - Sidebar bg */
+            --accent-color: #3498db;     /* Light Blue - Headings */
+            --text-dark: #333333;        /* Main text */
+            --text-light: #ecf0f1;       /* Sidebar text */
+            --bg-body: #f4f7f6;          /* Page bg */
+            --bg-white: #ffffff;         /* Resume paper bg */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- Global Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* --- Resume Container (A4 Size feel) --- */
+        .resume-container {
+            width: 100%;
+            max-width: 900px; /* Standard resume width */
+            background: var(--bg-white);
+            display: flex;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden; /* Corner radius ke liye */
+            border-radius: 8px;
+        }
+
+        /* --- Sidebar (Left Column) --- */
+        .sidebar {
+            width: 32%;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            object-fit: cover;
+            margin-bottom: 20px;
+            background-color: #ddd;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .sidebar-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .contact-info ul {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            width: 25px;
+            color: var(--accent-color);
+            margin-right: 5px;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            margin-bottom: 10px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 3px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--accent-color);
+            border-radius: 3px;
+        }
+
+        /* --- Main Content (Right Column) --- */
+        .main-content {
+            width: 68%;
+            padding: 40px;
+        }
+
+        .header-name {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .header-role {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+
+        .education-item, .job-item, .project-item {
+            margin-bottom: 20px;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .item-subtitle {
+            font-size: 0.95rem;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .item-date {
+            font-weight: normal;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .item-description {
+            font-size: 0.95rem;
+            color: #444;
+            margin-top: 5px;
+        }
+
+        .item-description ul {
+            padding-left: 18px;
+            margin-top: 5px;
+        }
+
+        .tech-tags {
+            margin-top: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e1ecf4;
+            color: #2c3e50;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-right: 5px;
+            font-weight: 600;
+        }
+
+        /* --- Print Button --- */
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            font-size: 1rem;
+            font-weight: bold;
+            transition: transform 0.2s;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            transform: scale(1.05);
+            background-color: #2980b9;
+        }
+
+        /* --- Responsive Design (Mobile ke liye) --- */
+        @media (max-width: 768px) {
+            .resume-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                text-align: center;
+            }
+            .contact-info li {
+                justify-content: center;
+            }
+            .sidebar-section {
+                text-align: center;
+            }
+            .main-content {
+                width: 100%;
+                padding: 30px 20px;
+            }
+            .item-subtitle {
+                flex-direction: column;
+            }
+            .item-date {
+                margin-top: 2px;
+            }
+        }
+
+        /* --- Print Media Query (PDF banate waqt styling) --- */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .resume-container {
+                box-shadow: none;
+                width: 100%;
+                max-width: 100%;
+            }
+            .print-btn {
+                display: none;
+            }
+            /* Colors ko black & white mein convert karna better rehta hai print ke liye */
+            .sidebar {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Print Button (Screen par dikhega, print mein nahi) -->
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i> Save as PDF
+    </button>
+
+    <div class="resume-container">
+        
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+            <!-- Profile Image Placeholder -->
+            <img src="C:\Users\DELL\OneDrive\Pictures\Screenshots\Riki4.jpg" alt="Profile Photo" class="profile-img">
+
+            <!-- Contact Info -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Contact</h3>
+                <div class="contact-info">
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +91 97279 15692</li>
+                        <li><i class="fas fa-envelope"></i> rikipatel223@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Gujrat, India</li>
+                        <li><i class="fab fa-linkedin"></i> https://www.linkedin.com/in/riki-patel-2a64613a9/</li>
+                        <li><i class="fab fa-github"></i> https://github.com/rikipatel223</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Technical Skills -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Technical Skills</h3>
+                <ul class="skills-list">
+                    <li>
+                        <div class="skill-name"><span>HTML/CSS</span><span>90%</span></div>
+                        <div class="progress-bar"><div class="progress" style="width: 90%;"></div></div>
+                    </li>
+                    <li>
+                        <div class="skill-name"><span>JavaScript</span><span>75%</span></div>
+                        <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+                    </li>
+                    <li>
+                        <div class="skill-name"><span>PHP</span><span>80%</span></div>
+                        <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+                    </li>
+                    <li>
+                        <div class="skill-name"><span>MySQL / DBMS</span><span>70%</span></div>
+                        <div class="progress-bar"><div class="progress" style="width: 70%;"></div></div>
+                    </li>
+                    <li>
+                    </li>
+                </ul>
+            </div>
+
+            <!--  soft Skills-->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Soft Skills</h3>
+                <ul class="skills-list">
+                    <li>
+                        <div class="skill-name"><span>- Communication Skills</span><span></span></div>
+                    </li>
+                    <li>
+                        <div class="skill-name"><span>- Teamwork</span><span></span></div>
+                    </li>
+                    <li>
+                        <div class="skill-name"><span>- Problem Solving</span><span></span></div>
+                    </li>
+                    <li>
+                        <div class="skill-name"><span>- Time Management</span><span></span></div>
+                    </li>
+                    <li>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Languages -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Languages</h3>
+                <ul class="skills-list">
+                    <li><div class="skill-name">Hindi (Native)</div></li>
+                    <li><div class="skill-name">English (Professional)</div></li>
+                    <li><div class="skill-name">Gujarati (Basic)</div></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT (RIGHT SIDE) -->
+        <main class="main-content">
+            <!-- Header -->
+            <header>
+                <h1 class="header-name">Riki Patel</h1>
+                <p class="header-role">BCA Graduate </p>
+            </header>
+
+            <!-- Profile / Objective -->
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-user"></i> Profile</h2>
+                <p class="item-description">
+                    Motivated BCA graduate with strong knowledge of Web Development and Programming. 
+                    Passionate about creating responsive websites and solving problems through coding. 
+                    Looking for an entry-level position to utilize my skills in HTML, CSS, JavaScript, and Database Management.
+                </p>
+            </section>
+
+            <!-- Education -->
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+                
+                <div class="education-item">
+                    <div class="item-title">Bachelor of Computer Applications (BCA)</div>
+                    <div class="item-subtitle">
+                        <span>Naran Lala College</span>
+                        <span class="item-date">2023 - 2026</span>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Core Subjects: Data Structures, Operating Systems, DBMS, Computer Networks, Web Technologies.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="education-item">
+                    <div class="item-title">Class 12 (Higher Secondary)</div>
+                    <div class="item-subtitle">
+                        <span>Tata Girl Higher Secondary School </span>
+                        <span class="item-date">2022 - 2023</span>
+                    </div>
+                    <div class="item-description">
+                        Completed with Commerce stream. Scored 70%.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects (Important for Freshers) -->
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-code"></i> Academic Projects</h2>
+                
+                <div class="project-item">
+                    <div class="item-title">Event Management System</div>
+                    <div class="item-subtitle">
+                        <span>Frontend & Backend Project</span>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                           <li>Objective: To design and develop a web-based application that helps manage events, registrations, and participants efficiently.</li>
+                           <li> Importance: Automates manual event handling, reduces paperwork, and provides a centralized platform for organizers and attendees.</li>
+                           <li>Managed database using MySQL and connected it with PHP backend.</li>
+                        </ul>
+                        <div class="tech-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">PHP</span>
+                            <span class="tag">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="item-title">Diwali Sales Analysis using Python</div>
+                    <div class="item-subtitle">
+                        <span>Python Project</span>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Objective: To analyze customer purchase behavior during Diwali festival sales using Python libraries.</li>
+                            <li>Importance: Helps businesses understand which products, categories, and demographics contribute most to sales.</li>
+                        </ul>
+                        <div class="tech-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Pandas</span>
+                            <span class="tag">Matplotlib</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Internship / Experience (Optional) -->
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-briefcase"></i> Internship Experience</h2>
+                <div class="job-item">
+                    <div class="item-title">Event Management</div>
+                    <div class="item-subtitle">
+                        <span>Meshdroid Technologies</span>
+                        <span class="item-date">Nov 2025 - Dec 2025</span>
+                    </div>
+                    <div class="item-description">
+                        <ul>
+                            <li>Assisted the senior team in redesigning the company website.</li>
+                            <li>Fixed bugs and improved the site loading speed.</li>
+                            <li>Collaborated with UI/UX designers to implement responsive layouts.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-certificate"></i> Certifications</h2>
+                <div class="item-description">
+                    <ul>
+                        <li><strong>Tally with GST Certificate</strong></li>
+                        <li><strong>Internship at Meshdroid Technologies</strong></li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
